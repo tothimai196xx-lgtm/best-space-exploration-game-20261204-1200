@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KESTREL REACH — a Slingshot Drift expedition</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="game-canvas"></canvas>
+
+<!-- Top HUD: fuel, hull, clock, resources, chart progress -->
+<header id="hud">
+  <div class="hud-brand">KESTREL REACH</div>
+  <div class="hud-meter">
+    <span class="hud-label">FUEL</span>
+    <div class="meter"><div id="fuel-fill" class="meter-fill fuel"></div></div>
+    <span id="fuel-text" class="hud-num">100 / 100</span>
+  </div>
+  <div class="hud-meter">
+    <span class="hud-label">HULL</span>
+    <div class="meter"><div id="hull-fill" class="meter-fill hull"></div></div>
+    <span id="hull-text" class="hud-num">100 / 100</span>
+  </div>
+  <div class="hud-clock" id="clock">T+00:00</div>
+  <div class="hud-resources">
+    <span class="res" title="Helium-3"><b class="res-he3">He3</b> <span id="res-he3">0</span></span>
+    <span class="res" title="Titanium"><b class="res-ti">Ti</b> <span id="res-ti">0</span></span>
+    <span class="res" title="Xenocrystal"><b class="res-xc">XC</b> <span id="res-xc">0</span></span>
+    <span class="res" title="Ancient Data"><b class="res-data">DATA</b> <span id="res-data">0</span></span>
+  </div>
+  <div class="hud-stats">
+    <span title="Worlds charted">WORLDS <b id="stat-worlds">0 / 12</b></span>
+    <span title="Discoveries found">FOUND <b id="stat-discoveries">0 / 24</b></span>
+    <span title="Missions complete">MISSIONS <b id="stat-missions">0 / 12</b></span>
+  </div>
+  <div class="hud-actions">
+    <button id="scan-btn" type="button">SCAN (E)</button>
+    <button id="dock-btn" type="button">DOCK (F)</button>
+    <button id="mute-btn" type="button">SOUND ON</button>
+  </div>
+</header>
+
+<!-- Transient banners under the HUD -->
+<div id="banners">
+  <div id="assist-banner" class="banner assist"></div>
+  <div id="autopilot-banner" class="banner autopilot"></div>
+  <div id="dock-prompt" class="banner dock"></div>
+  <div id="fuel-warn" class="banner warn">LOW FUEL — reach a station: Harbor, Halo Ring or Farwatch</div>
+</div>
+
+<!-- Mission board, left side -->
+<aside id="mission-panel">
+  <div class="panel-head">
+    <span>MISSIONS</span>
+    <button id="mission-toggle" type="button">MISSIONS ▾</button>
+  </div>
+  <ul id="mission-list"></ul>
+</aside>
+
+<!-- Dock panel: world brief + upgrade shop, shown while docked -->
+<aside id="dock-panel" class="hidden">
+  <h2 id="dock-title">—</h2>
+  <div id="dock-kind" class="dock-kind">—</div>
+  <p id="dock-blurb" class="dock-blurb">—</p>
+  <p id="dock-gained" class="dock-line"></p>
+  <p id="dock-refuel" class="dock-line"></p>
+  <h3>SHIP UPGRADES</h3>
+  <div id="shop-list"></div>
+  <button id="undock-btn" type="button">UNDOCK (F)</button>
+</aside>
+
+<!-- Expedition log, bottom left -->
+<section id="log-panel">
+  <div class="panel-head"><span>EXPEDITION LOG</span></div>
+  <div id="log-list"></div>
+</section>
+
+<!-- Controls hint, bottom centre -->
+<footer id="hint">WASD / arrows — thrust &nbsp;·&nbsp; E — scan &nbsp;·&nbsp; F — dock &nbsp;·&nbsp; click a world — autopilot &nbsp;·&nbsp; X — cancel autopilot &nbsp;·&nbsp; wheel — zoom &nbsp;·&nbsp; M — mute</footer>
+
+<!-- Start screen -->
+<div id="start-overlay" class="overlay">
+  <div class="overlay-card">
+    <h1>KESTREL REACH</h1>
+    <p class="tagline">A Slingshot Drift expedition to the edge of the charted Reach</p>
+    <p class="story">Twelve worlds orbit Kestrel Prime, and twenty-four rumours hide between them —
+      wrecks, mines, ruins, signals no one can read. Your ship, the <i>Kestrel</i>, flies on
+      thrust and nerve: burn fuel to move, or ride a world's gravity well and let the
+      slingshot do the work for free. Scan the dark, dock at what you find, and finish the
+      Reach Chart — all twelve worlds — before your tanks run dry.</p>
+    <div class="counts">12 WORLDS &nbsp;·&nbsp; 24 DISCOVERIES &nbsp;·&nbsp; 4 RESOURCES &nbsp;·&nbsp; 8 UPGRADES &nbsp;·&nbsp; 12 MISSIONS</div>
+    <div class="controls">
+      <span><b>WASD / ←↑→↓</b> thrust (drift is real — plan your burns)</span>
+      <span><b>E</b> scan for hidden discoveries</span>
+      <span><b>F</b> dock when slow and close</span>
+      <span><b>Click a world</b> autopilot flies you there</span>
+      <span><b>Wheel</b> zoom the chart &nbsp;·&nbsp; <b>X</b> cancel autopilot &nbsp;·&nbsp; <b>M</b> mute</span>
+    </div>
+    <p class="goal">WIN — chart all 12 worlds. &nbsp; LOSE — run out of fuel adrift, or lose the hull.</p>
+    <button id="start-btn" type="button">LAUNCH EXPEDITION</button>
+  </div>
+</div>
+
+<!-- Win / lose screen -->
+<div id="end-overlay" class="overlay hidden">
+  <div class="overlay-card">
+    <h1 id="end-title">—</h1>
+    <p id="end-text" class="story">—</p>
+    <p id="end-stats" class="counts">—</p>
+    <button id="again-btn" type="button">FLY AGAIN</button>
+  </div>
+</div>
+
+<div id="selftest"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

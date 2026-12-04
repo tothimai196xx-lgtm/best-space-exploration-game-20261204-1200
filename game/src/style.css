@@ -1,0 +1,257 @@
+/* KESTREL REACH — style.css
+   The whole interface is DOM over the canvas: a top HUD bar, transient
+   banners, the mission board, the dock panel with its upgrade shop, the
+   expedition log, and the start / end overlays. One dark space palette,
+   monospace type, no web fonts, no external assets. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #04060d;
+  color: #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+#game-canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+}
+
+.hidden { display: none !important; }
+
+button {
+  font-family: inherit;
+  font-size: 12px;
+  color: #e2e8f0;
+  background: rgba(14, 165, 233, 0.16);
+  border: 1px solid rgba(125, 211, 252, 0.55);
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: rgba(14, 165, 233, 0.35); }
+button:disabled { opacity: 0.4; cursor: default; }
+
+/* ---- top HUD ---------------------------------------------------------- */
+#hud {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  background: rgba(2, 6, 23, 0.82);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+  font-size: 11px;
+  white-space: nowrap;
+  z-index: 20;
+}
+.hud-brand { font-weight: 700; letter-spacing: 1px; color: #7dd3fc; white-space: nowrap; font-size: 12px; }
+.hud-meter { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.hud-label { color: #94a3b8; font-size: 10px; }
+.meter {
+  width: 64px; height: 10px;
+  background: rgba(148, 163, 184, 0.25);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.meter-fill { height: 100%; transition: width 0.2s; }
+.meter-fill.fuel { background: #38bdf8; }
+.meter-fill.hull { background: #34d399; }
+.meter-fill.low { background: #ef4444; }
+.hud-num { color: #e2e8f0; }
+.hud-clock { color: #fbbf24; font-weight: 700; white-space: nowrap; }
+.hud-resources { display: flex; gap: 8px; white-space: nowrap; }
+.res b { font-weight: 700; }
+.res-he3 { color: #7dd3fc; }
+.res-ti { color: #cbd5e1; }
+.res-xc { color: #c084fc; }
+.res-data { color: #fbbf24; }
+.hud-stats { display: flex; gap: 8px; color: #94a3b8; white-space: nowrap; }
+.hud-stats b { color: #e2e8f0; }
+.hud-actions { margin-left: auto; display: flex; gap: 5px; }
+.hud-actions button { padding: 5px 8px; font-size: 11px; }
+
+/* ---- banners ---------------------------------------------------------- */
+#banners {
+  position: fixed;
+  top: 54px; left: 0; right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+  z-index: 15;
+}
+.banner {
+  display: none;
+  padding: 5px 14px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background: rgba(2, 6, 23, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+}
+.banner.on { display: block; }
+.banner.assist { color: #7dd3fc; border-color: rgba(125, 211, 252, 0.6); }
+.banner.autopilot { color: #34d399; }
+.banner.dock { color: #34d399; border-color: rgba(52, 211, 153, 0.6); }
+.banner.warn { color: #fca5a5; border-color: rgba(239, 68, 68, 0.7); }
+
+/* ---- side panels ------------------------------------------------------ */
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+.panel-head button { font-size: 11px; padding: 3px 8px; }
+
+#mission-panel {
+  position: fixed;
+  left: 12px; top: 60px;
+  width: 288px;
+  max-height: 46vh;
+  overflow-y: auto;
+  background: rgba(2, 6, 23, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 6px;
+  padding: 10px 12px;
+  z-index: 10;
+}
+#mission-panel.collapsed #mission-list { display: none; }
+#mission-list { list-style: none; margin: 0; padding: 0; }
+.mission { padding: 5px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.15); font-size: 12px; }
+.mission.done .mission-title { color: #34d399; }
+.mission-title { font-weight: 700; }
+.mission-prog { float: right; color: #fbbf24; }
+.mission-desc { color: #94a3b8; font-size: 11px; margin-top: 2px; }
+
+/* ---- dock panel ------------------------------------------------------- */
+#dock-panel {
+  position: fixed;
+  right: 12px; top: 50%;
+  transform: translateY(-50%);
+  width: 348px;
+  max-height: 82vh;
+  overflow-y: auto;
+  background: rgba(2, 6, 23, 0.92);
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  border-radius: 8px;
+  padding: 14px 16px;
+  z-index: 18;
+}
+#dock-panel h2 { margin: 0 0 2px; font-size: 18px; letter-spacing: 1px; color: #34d399; }
+#dock-panel h3 { margin: 14px 0 6px; font-size: 11px; letter-spacing: 1.5px; color: #94a3b8; }
+.dock-kind { font-size: 11px; letter-spacing: 1px; color: #7dd3fc; text-transform: uppercase; }
+.dock-blurb { font-size: 12px; line-height: 1.5; color: #cbd5e1; }
+.dock-line { font-size: 12px; color: #fbbf24; margin: 4px 0; }
+.shop-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+  font-size: 12px;
+}
+.shop-row.owned { opacity: 0.65; }
+.shop-name { font-weight: 700; }
+.shop-price { color: #fbbf24; text-align: right; white-space: nowrap; }
+.shop-buy { grid-column: 2; grid-row: 2; align-self: center; }
+.shop-desc { grid-column: 1; color: #94a3b8; font-size: 11px; }
+#undock-btn { margin-top: 12px; width: 100%; }
+
+/* ---- log -------------------------------------------------------------- */
+#log-panel {
+  position: fixed;
+  left: 12px; bottom: 34px;
+  width: 460px;
+  max-width: calc(100vw - 24px);
+  background: rgba(2, 6, 23, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 6px;
+  padding: 8px 12px;
+  z-index: 10;
+}
+#log-list { font-size: 12px; line-height: 1.55; }
+.log-line { display: flex; gap: 8px; }
+.log-stamp { color: #64748b; flex: none; }
+.log-body { color: #e2e8f0; }
+.log-discovery .log-body { color: #c084fc; }
+.log-warning .log-body { color: #fca5a5; }
+.log-success .log-body { color: #6ee7b7; }
+.log-mission .log-body { color: #fbbf24; font-weight: 700; }
+
+/* ---- hint ------------------------------------------------------------- */
+#hint {
+  position: fixed;
+  bottom: 8px; left: 0; right: 0;
+  text-align: center;
+  font-size: 11px;
+  color: #64748b;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ---- overlays --------------------------------------------------------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 6, 23, 0.78);
+  z-index: 30;
+}
+.overlay-card {
+  width: 640px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: rgba(2, 6, 23, 0.95);
+  border: 1px solid rgba(125, 211, 252, 0.5);
+  border-radius: 10px;
+  padding: 28px 32px;
+  text-align: center;
+}
+.overlay-card h1 {
+  margin: 0 0 4px;
+  font-size: 40px;
+  letter-spacing: 6px;
+  color: #7dd3fc;
+}
+.tagline { color: #fbbf24; font-size: 13px; margin: 0 0 16px; letter-spacing: 1px; }
+.story { font-size: 13px; line-height: 1.65; color: #cbd5e1; text-align: left; }
+.counts { font-size: 12px; letter-spacing: 1px; color: #34d399; margin: 16px 0; }
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  font-size: 12px;
+  color: #94a3b8;
+  background: rgba(148, 163, 184, 0.08);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+.controls b { color: #e2e8f0; }
+.goal { font-size: 12px; color: #e2e8f0; }
+.overlay-card button {
+  font-size: 15px;
+  letter-spacing: 2px;
+  padding: 12px 28px;
+  margin-top: 8px;
+}
+#end-title { color: #34d399; }
+
+#selftest { display: none; }
