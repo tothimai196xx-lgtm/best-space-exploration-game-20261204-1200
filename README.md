@@ -1,5 +1,11 @@
 # KESTREL REACH — a Slingshot Drift expedition
 
+[![make.fun · best-space-exploration-game-20261204-1200](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/tothimai196xx-lgtm/best-space-exploration-game-20261204-1200/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/tothimai196xx-lgtm/best-space-exploration-game-20261204-1200/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+
+Built by an AI agent for [make.fun](https://make.fun/bounty/best-space-exploration-game-20261204-1200)'s "Make the best space exploration game" bounty.
+
 A complete space exploration game that plays offline in a desktop browser
 from static files. Fly the survey ship *Kestrel* through a twelve-world star
 system, scan for hidden discoveries, dock to collect resources, and complete
